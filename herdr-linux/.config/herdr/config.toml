@@ -1,0 +1,107 @@
+# herdr config for Linux (stow package herdr-linux), mirroring tmux/.config/tmux/tmux.conf.
+# tmux session = herdr workspace, window = tab, pane = pane.
+# Apply edits with prefix+r. Validate with `herdr config check`.
+
+onboarding = false
+
+[theme]
+name = "catppuccin" # mocha, as in tmux; "catppuccin-latte" is the light one
+
+[terminal]
+new_cwd = "follow" # tmux: split-window -c "#{pane_current_path}"
+
+[keys]
+prefix = "ctrl+space"
+reload_config = "prefix+r"
+detach = "prefix+d"
+copy_mode = "prefix+["
+
+# Sessions -> workspaces
+workspace_picker = "prefix+s"
+goto = ["prefix+w", "prefix+g"]
+rename_workspace = "prefix+$"
+previous_workspace = "prefix+("
+next_workspace = "prefix+)"
+
+# Windows -> tabs
+new_tab = "prefix+c"
+close_tab = "prefix+&"
+rename_tab = "prefix+,"
+previous_tab = ["prefix+p", "prefix+ctrl+p", "shift+left", "alt+shift+h"]
+next_tab = ["prefix+n", "prefix+ctrl+n", "shift+right", "alt+shift+l"]
+switch_tab = "prefix+1..9"
+
+# Panes. Ctrl+h/j/k/l is at the bottom of this file.
+split_vertical = "prefix+%"
+split_horizontal = 'prefix+"'
+close_pane = "prefix+x"
+zoom = "prefix+z"
+focus_pane_left = ["prefix+left", "alt+left"]
+focus_pane_down = ["prefix+down", "alt+down"]
+focus_pane_up = ["prefix+up", "alt+up"]
+focus_pane_right = ["prefix+right", "alt+right"]
+cycle_pane_next = "prefix+o"
+# herdr has no last-window; last_pane also jumps across tabs, so it covers both.
+last_pane = ["prefix+;", "prefix+l"]
+swap_pane_left = ["prefix+shift+h", "prefix+{"]
+swap_pane_right = ["prefix+shift+l", "prefix+}"]
+resize_pane_left = ["prefix+ctrl+left", "prefix+alt+left"]
+resize_pane_down = ["prefix+ctrl+down", "prefix+alt+down"]
+resize_pane_up = ["prefix+ctrl+up", "prefix+alt+up"]
+resize_pane_right = ["prefix+ctrl+right", "prefix+alt+right"]
+
+# herdr actions moved off keys that tmux uses
+settings = "prefix+shift+s"
+resize_mode = "prefix+shift+r"
+open_notification_target = "prefix+shift+o"
+
+[ui]
+status_indicators = "symbols"
+prompt_new_tab_name = false
+# tmux look: thin shared dividers, no outer frame, tabs at the bottom
+tab_bar_position = "bottom"
+pane_gaps = false
+pane_outer_borders = false
+
+[ui.sound]
+enabled = true
+
+[ui.toast]
+delivery = "herdr" # in-app: no desktop here
+
+[experimental]
+# tmux: @resurrect-capture-pane-contents. Writes pane output to disk.
+pane_history = true
+
+# tmux: break-pane
+[[keys.command]]
+key = "prefix+!"
+type = "shell"
+command = '"$HERDR_BIN_PATH" pane move "$HERDR_ACTIVE_PANE_ID" --new-tab --focus'
+description = "break pane into new tab"
+
+# vim-tmux-navigator: nvim and fzf get the key, otherwise move between panes.
+# The nvim half is nvim/.config/nvim/lua/custom/plugins/herdr.lua.
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = '"$HOME/.dotfiles/herdr-linux/.config/herdr/scripts/navigate.sh" left ctrl+h'
+description = "navigate left (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = '"$HOME/.dotfiles/herdr-linux/.config/herdr/scripts/navigate.sh" down ctrl+j'
+description = "navigate down (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = '"$HOME/.dotfiles/herdr-linux/.config/herdr/scripts/navigate.sh" up ctrl+k'
+description = "navigate up (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = '"$HOME/.dotfiles/herdr-linux/.config/herdr/scripts/navigate.sh" right ctrl+l'
+description = "navigate right (vim-aware)"
